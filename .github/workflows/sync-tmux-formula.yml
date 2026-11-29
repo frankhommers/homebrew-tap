@@ -65,7 +65,9 @@ jobs:
 
           # Since 4.7 Homebrew no longer accepts a bare formula path
           # ("Homebrew requires formulae to be in a tap"), so we tap ourselves
-          # and drop the freshly generated formula in there.
+          # and drop the freshly generated formula in there. Homebrew 7 also
+          # refuses formulae from untrusted third-party taps.
+          brew trust frankhommers/tap
           brew tap frankhommers/tap
           TAP_DIR="$(brew --repository frankhommers/tap)"
           cp Formula/tmux.rb "$TAP_DIR/Formula/tmux.rb"
