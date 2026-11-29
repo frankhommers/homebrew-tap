@@ -65,7 +65,15 @@ jobs:
       - name: Parse, audit, download with SHA256 and install the actual cask
         shell: bash
         run: |
-          brew tap frankhommers/tap "$GITHUB_WORKSPACE"
+          set -euo pipefail
+          brew --version
+          # Homebrew 7 refuses casks from untrusted third-party taps. Trust is
+          # bound to the canonical GitHub remote; a local-checkout tap is a
+          # custom remote and would not be trusted (see validate-casks.py).
+          brew trust frankhommers/tap
+          brew tap frankhommers/tap
+          brew trust --json=v1 | python3 -c 'import json,sys; assert "frankhommers/tap" in json.load(sys.stdin).get("taps", []), "tap trust missing"'
+          # Validate the generated candidate bytes, not the default-branch cask.
           install -m 644 casks/hermes-desktop.rb "$(brew --repository frankhommers/tap)/casks/hermes-desktop.rb"
           brew style --cask frankhommers/tap/hermes-desktop
           brew audit --cask frankhommers/tap/hermes-desktop
