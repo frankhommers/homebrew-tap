@@ -47,6 +47,13 @@ class CaskDSLTests(unittest.TestCase):
         for path in sorted((ROOT / "casks").glob("*.rb")):
             with self.subTest(cask=path.stem):
                 text = path.read_text()
+                if path.stem == "f3-code":
+                    # F3's generator pairs the app version with the GitHub release tag.
+                    self.assertRegex(text, r'(?m)^  version "(\d+\.\d+\.\d+)(?:-preview\.\d{8}\.\d+)?,f3-\1-[0-9a-f]+"$')
+                    self.assertIn('  arch arm: "arm64", intel: "x64"', text)
+                    self.assertRegex(text, r'(?m)^  sha256 arm:\s+"[0-9a-f]{64}",\n +intel:\s+"[0-9a-f]{64}"$')
+                    self.assertIn('  url "https://github.com/frankhommers/f3code/releases/download/#{version.csv.second}/F3-Code-mac-#{arch}.zip"', text)
+                    continue
                 self.assertRegex(text, r'(?m)^  version "[0-9]+(?:\.[0-9]+)+"$')
                 if path.stem == "hermes-desktop-mainstream":
                     self.assertEqual(len(re.findall(r'(?m)^  sha256 "[0-9a-f]{64}"$', text)), 1)
