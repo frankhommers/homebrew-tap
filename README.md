@@ -17,6 +17,7 @@ brew tap frankhommers/tap
 | mcp-manager | MCP server management with multi-target export | `brew install --cask frankhommers/tap/mcp-manager` |
 | git-auto-sync | Git repository auto-sync with GUI and daemon | `brew install --cask frankhommers/tap/git-auto-sync` |
 | rclone-mount-manager | Rclone mount manager with GUI | `brew install --cask frankhommers/tap/rclone-mount-manager` |
+| f3-code | T3 Code with a few patches on top; updates itself ([frankhommers/f3code](https://github.com/frankhommers/f3code)) | `brew install --cask frankhommers/tap/f3-code` |
 
 ### Hermes Desktop
 
