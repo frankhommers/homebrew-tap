@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 cask "hermes-desktop" do
-  version "0.23.5.1"
+  version "1.0.0.1"
 
   on_arm do
-    sha256 "e8107388406c00eb105c6589092dac6da3ce5a6004dc1fe9e7b72d04c97b1f3e"
+    sha256 "f06fba2f9d4b6a87a59be48e7b50dae66c678733e2f6a9d4b676e6ef77619348"
 
     url "https://github.com/frankhommers/hermes-desktop-builds/releases/download/v#{version}/Hermes-#{version}-darwin-arm64-adhoc.zip"
   end
   on_intel do
-    sha256 "6e6311be1436a96f5fbc7bd11d36be07e49c353e8fb266132a0c6ebde0ccc341"
+    sha256 "97b3d0400a07fbbb05c6ca350c005219c206f5a6b55433f1ccf4aeee8c22847b"
 
     url "https://github.com/frankhommers/hermes-desktop-builds/releases/download/v#{version}/Hermes-#{version}-darwin-x64-adhoc.zip"
   end
