@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 cask "git-auto-sync" do
-  version "1.1.0"
+  version "1.1.1"
 
   on_arm do
-    sha256 "b0ca9760146dd7a416435d71c3413936e23b2f154916e7e78e0f2c2b1a335db3"
+    sha256 "d1e2cfe44d7ee54967de0d62a5d6cd522255c57d593f249aee8b58c1abf2444a"
 
     url "https://github.com/frankhommers/git-auto-sync/releases/download/v#{version}/GitAutoSync-v#{version}-osx-arm64.dmg"
   end
   on_intel do
-    sha256 "aeb351bac9db6feaaa17787a5121d1dea25934ef2d368acc7143434b375673c7"
+    sha256 "125d34307f2031304d64e8c8c5510cf307c8742a34953581c0b410fe0e644d77"
 
     url "https://github.com/frankhommers/git-auto-sync/releases/download/v#{version}/GitAutoSync-v#{version}-osx-x64.dmg"
   end
