@@ -4,9 +4,9 @@
 cask "f3-code" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.1.15-preview.20261208.8,f3-0.1.15-8"
-  sha256 arm:   "ab7e4027ce713a85343f56d343de249ccc316eba2ba5d40fb2be43934dc64ca8",
-         intel: "54772a27d8bdc2129da3edf55c9dec680044f509ff8627b5843730f448e095b5"
+  version "0.1.15-preview.20261209.11,f3-0.1.15-11"
+  sha256 arm:   "70a93c95bb22eeafe1212aebe77709400ccd66740a8592db5144790ff7c4d409",
+         intel: "1e737a6a6b21954be8cd214afd68c266de36e83b6134161d414e4bc5e55e116b"
 
   url "https://github.com/frankhommers/f3code/releases/download/#{version.csv.second}/F3-Code-mac-#{arch}.zip"
   name "F3 Code"
